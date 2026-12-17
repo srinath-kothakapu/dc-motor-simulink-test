@@ -1,0 +1,7 @@
+results/
+slprj/
+*.slxc
+*.asv
+*.autosave
+*.mldatx.bak
+__pycache__/

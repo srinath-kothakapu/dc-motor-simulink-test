@@ -1,0 +1,9 @@
+id,text,scenario
+REQ-01,"Speed step 0 to 200 rpm: overshoot at most 10 %",step_200
+REQ-02,"Speed step 0 to 200 rpm: within 2 % of the target from 0.5 s on; final error at most 1 rpm",step_200
+REQ-03,"Hard start to 300 rpm without ramp: motor current never above the 3 A limit (1 % tolerance)",hard_start_300
+REQ-04,"Speed reference changes at most 800 rpm/s",step_200
+REQ-05,"0.5 N m load step at 200 rpm: speed dip at most 15 %; back within 2 % within 0.5 s",load_step
+REQ-06,"Reversal from +200 to -200 rpm: current stays within 3 A; within 2 % of -200 rpm within 1 s",reverse
+REQ-07,"Supply drop from 12 V to 10 V at 200 rpm: speed stays within 2 %",supply_drop
+REQ-08,"Simulink model matches the independent Python reference model: speed within 2 rpm; current within 0.05 A (all scenarios)",all
