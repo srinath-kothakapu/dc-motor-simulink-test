@@ -61,18 +61,22 @@ wire(cc, 'Supply limit/1', 'v_bridge/1');
 %   L di/dt = v - R i - ke w
 %   J dw/dt = ke i - B w - TL/gear
 pm = subsys(mdl, 'DC Motor', [620 30 740 130], {'v_bridge', 'load_Nm'}, {'current_A', 'speed_rpm'});
-blk(pm, 'built-in/Sum', 'Voltage sum', [100 40 120 100], 'Inputs', '+--');
-blk(pm, 'built-in/Gain', 'Inductance', [160 55 200 85], 'Gain', '1/L');
-blk(pm, 'built-in/Integrator', 'Current', [240 55 270 85], 'InitialCondition', '0');
-blk(pm, 'built-in/Gain', 'R', [160 120 200 150], 'Gain', 'R');
-blk(pm, 'built-in/Gain', 'Torque constant', [300 140 340 170], 'Gain', 'ke');
-blk(pm, 'built-in/Gain', 'Gear', [100 220 140 250], 'Gain', '1/gear');
-blk(pm, 'built-in/Sum', 'Torque sum', [380 140 400 200], 'Inputs', '+--');
-blk(pm, 'built-in/Gain', 'Inertia', [440 155 480 185], 'Gain', '1/J');
-blk(pm, 'built-in/Integrator', 'Speed', [520 155 550 185], 'InitialCondition', '0');
-blk(pm, 'built-in/Gain', 'Friction', [440 230 480 260], 'Gain', 'B');
-blk(pm, 'built-in/Gain', 'Back-EMF', [300 280 340 310], 'Gain', 'ke');
-blk(pm, 'built-in/Gain', 'To rpm', [600 155 640 185], 'Gain', '60/(2*pi)/gear');
+place(pm, 'v_bridge', [20 43 50 57]);
+place(pm, 'load_Nm', [20 283 50 297]);
+place(pm, 'current_A', [760 73 790 87]);
+place(pm, 'speed_rpm', [760 213 790 227]);
+blk(pm, 'built-in/Sum', 'Voltage sum', [110 40 130 100], 'Inputs', '+--');
+blk(pm, 'built-in/Gain', 'Inductance', [170 65 210 95], 'Gain', '1/L');
+blk(pm, 'built-in/Integrator', 'Current', [250 65 280 95], 'InitialCondition', '0');
+blk(pm, 'built-in/Gain', 'R', [170 125 210 155], 'Gain', 'R', 'Orientation', 'left');
+blk(pm, 'built-in/Gain', 'Torque constant', [330 185 380 215], 'Gain', 'ke');
+blk(pm, 'built-in/Gain', 'Gear', [110 275 160 305], 'Gain', '1/gear');
+blk(pm, 'built-in/Sum', 'Torque sum', [420 180 440 300], 'Inputs', '+--');
+blk(pm, 'built-in/Gain', 'Inertia', [480 205 520 235], 'Gain', '1/J');
+blk(pm, 'built-in/Integrator', 'Speed', [560 205 590 235], 'InitialCondition', '0');
+blk(pm, 'built-in/Gain', 'Friction', [480 260 520 290], 'Gain', 'B', 'Orientation', 'left');
+blk(pm, 'built-in/Gain', 'Back-EMF', [330 345 380 375], 'Gain', 'ke', 'Orientation', 'left');
+blk(pm, 'built-in/Gain', 'To rpm', [650 205 700 235], 'Gain', '60/(2*pi)/gear');
 wire(pm, 'v_bridge/1', 'Voltage sum/1');
 wire(pm, 'R/1', 'Voltage sum/2');
 wire(pm, 'Back-EMF/1', 'Voltage sum/3');
@@ -110,7 +114,7 @@ wire(mdl, 'DC Motor/1', 'current_A/1');
 wire(mdl, 'DC Motor/2', 'Speed Controller/2', 'speed_rpm');
 wire(mdl, 'DC Motor/2', 'speed_rpm/1');
 
-for s = {sc, cc, pm, mdl}
+for s = {sc, cc, mdl}   % DC Motor is laid out by hand
     try
         Simulink.BlockDiagram.arrangeSystem(s{1});
     catch
@@ -124,6 +128,10 @@ end
 
 function blk(sys, lib, name, pos, varargin)
 add_block(lib, [sys '/' name], 'Position', pos, varargin{:});
+end
+
+function place(sys, name, pos)
+set_param([sys '/' name], 'Position', pos);
 end
 
 function path = subsys(parent, name, pos, ins, outs)

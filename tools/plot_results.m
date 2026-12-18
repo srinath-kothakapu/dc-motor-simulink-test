@@ -19,13 +19,16 @@ for k = 1:size(plots, 1)
         plot(ax, ref(:, 1), ref(:, 4), '--', 'LineWidth', 1.2);
         stairs(ax, s.tr, s.ref, ':', 'LineWidth', 1.2, 'Color', [0.4 0.4 0.4]);
         ylabel(ax, 'speed (rpm)');
-        legend(ax, 'Simulink', 'Python reference', 'ramped reference', 'Location', 'best');
+        loc = 'southeast';
+        if strcmp(plots{k, 1}, 'reverse'), loc = 'northeast'; end
+        legend(ax, 'Simulink', 'Python reference', 'ramped reference', 'Location', loc);
     else
         plot(ax, s.t, s.i, 'LineWidth', 1.5); hold(ax, 'on');
         plot(ax, ref(:, 1), ref(:, 5), '--', 'LineWidth', 1.2);
         yline(ax, 3, 'r:', '3 A limit');
         ylabel(ax, 'current (A)');
-        legend(ax, 'Simulink', 'Python reference', 'Location', 'best');
+        legend(ax, 'Simulink', 'Python reference', 'Location', 'east');
+        ylim(ax, [0 3.5]);
     end
     title(ax, plots{k, 3}); xlabel(ax, 'time (s)'); grid(ax, 'on');
 end
