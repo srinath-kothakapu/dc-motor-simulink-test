@@ -3,6 +3,7 @@ function plot_results()
 root = project_root();
 model = 'dc_motor_speed_control';
 load_system(model);
+if ~isfolder(fullfile(root, 'docs')), mkdir(fullfile(root, 'docs')); end
 f = figure('Visible', 'off', 'Position', [0 0 1100 700]);
 tl = tiledlayout(f, 2, 2, 'TileSpacing', 'compact');
 plots = {'step_200', 'speed_rpm', 'Speed step 0 \rightarrow 200 rpm'; ...

@@ -51,6 +51,7 @@ end
 lines(end+1) = "";
 lines(end+1) = sprintf('**%d of %d requirements pass.**', n_pass, height(req));
 
+if ~isfolder(fullfile(root, 'docs')), mkdir(fullfile(root, 'docs')); end
 writelines(lines, fullfile(root, 'docs', 'traceability.md'));
 fprintf('Traceability: %d of %d requirements pass\n', n_pass, height(req));
 if ~isempty(problems)

@@ -50,7 +50,7 @@ switch id
         dw = max(abs(interp1(s.t, s.w, tr) - ref(:, 4)));
         di = max(abs(interp1(s.t, s.i, tr) - ref(:, 5)));
         ok = dw <= 2 && di <= 0.05;
-        msg = sprintf('max difference %.3f rpm (limit 2 rpm), %.4f A (limit 0.05 A)', dw, di);
+        msg = sprintf('max difference %.2g rpm (limit 2 rpm), %.2g A (limit 0.05 A)', dw, di);
 
     otherwise
         error('evaluate_requirement:unknown', 'No check for %s', id);
